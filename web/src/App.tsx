@@ -533,7 +533,7 @@ export default function App() {
 
   return (
     <TooltipProvider>
-      <main className="flex h-screen min-h-0 flex-col overflow-hidden">
+      <main className="flex min-h-dvh flex-col xl:h-dvh xl:overflow-hidden">
         <header className="border-b bg-card">
           <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-3 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-3">
