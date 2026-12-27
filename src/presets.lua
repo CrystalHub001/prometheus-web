@@ -23,6 +23,7 @@ return {
 		PrettyPrint = false,
 		Seed = 0,
 		Steps = {
+			{ Name = "Vmify", Settings = {} },
 			{ Name = "Cff", Settings = {} },
 			{
 				Name = "ConstantArray",
