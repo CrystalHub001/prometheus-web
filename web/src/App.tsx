@@ -547,7 +547,7 @@ export default function App() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2 text-sm">
+           <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="text-xs text-muted-foreground">If you like this tool, leave a star on</span>
               <a
                 href="https://github.com/prometheus-lua/Prometheus"
@@ -671,7 +671,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="mx-auto grid min-h-0 w-full max-w-[1600px] flex-1 gap-3 overflow-hidden px-4 py-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_340px]">
+        <section className="mx-auto grid w-full max-w-[1600px] flex-1 gap-3 px-4 py-4 xl:min-h-0 xl:overflow-hidden xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_340px]">
           <input
             ref={uploadInputRef}
             type="file"
@@ -686,7 +686,7 @@ export default function App() {
               setSource(value)
               setUploadedFileName(null)
             }}
-            className="max-h-[560px] xl:max-h-none"
+            className="h-[48vh] xl:h-auto xl:max-h-none"
             extraButtons={[
               {
                 label: "Upload",
@@ -712,7 +712,7 @@ export default function App() {
             label="Obfuscated output"
             value={output}
             readOnly
-            className="max-h-[560px] xl:max-h-none"
+           className="h-[48vh] xl:h-auto xl:max-h-none"
             extraButtons={[
               {
                 label: "Save",
