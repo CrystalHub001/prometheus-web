@@ -4,7 +4,7 @@ import { defineConfig } from "vite"
 
 import { prometheusLuaPlugin } from "./src/vite/prometheusLuaPlugin"
 
-export default defineConfig(({ command }) => {
+export default defineConfig(() => {
   const docsPathRegex = /^\/(?:Prometheus\/)?docs\/?$/
   const rewriteDocsRequest = (url: string) => {
     const [pathname, search = ""] = url.split("?", 2)
