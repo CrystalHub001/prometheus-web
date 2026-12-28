@@ -49,18 +49,6 @@ return {
 		},
 	},
 
-	-- Standalone register VM for tests and custom pipelines.
-	["Vmify"] = {
-		LuaVersion = "Lua51",
-		VarNamePrefix = "",
-		NameGenerator = "MangledShuffled",
-		PrettyPrint = false,
-		Seed = 0,
-		Steps = {
-			{ Name = "Vmify", Settings = {} },
-		},
-	},
-
 	-- Medium obfuscation. Moderate obfuscation, moderate performance loss.
 	["Medium"] = {
 		LuaVersion = "Lua51",
@@ -69,7 +57,6 @@ return {
 		PrettyPrint = false,
 		Seed = 0,
 		Steps = {
-			{ Name = "Vmify", Settings = {} },
 			{ Name = "EncryptStrings", Settings = { HoistVmStrings = true } },
 			{
 				Name = "AntiTamper",
@@ -95,7 +82,7 @@ return {
 
 	-- Insane obfuscation. Everything Strong does, plus string splitting
 	-- applied to your original code before it goes through
-	-- Vmify/EncryptStrings/Cff, so those steps compound on top of the
+	-- EncryptStrings/Cff, so those steps compound on top of the
 	-- already-split string chunks. Highest performance loss of the stable
 	-- presets. (ProxifyLocals was tried here too but crashed Lua's own
 	-- compare op on real-world scripts - left out until that's fixed
@@ -119,7 +106,6 @@ return {
 					CustomLocalFunctionsCount = 3,
 				},
 			},
-			{ Name = "Vmify", Settings = {} },
 			{ Name = "EncryptStrings", Settings = {} },
 			{
 				Name = "AntiTamper",
@@ -156,7 +142,6 @@ return {
 		PrettyPrint = false,
 		Seed = 0,
 		Steps = {
-			{ Name = "Vmify", Settings = {} },
 			{ Name = "EncryptStrings", Settings = {} },
 			{
 				Name = "AntiTamper",
