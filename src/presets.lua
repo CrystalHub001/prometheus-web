@@ -69,7 +69,8 @@ return {
 		PrettyPrint = false,
 		Seed = 0,
 		Steps = {
-			{ Name = "EncryptStrings", Settings = {} },
+			{ Name = "Vmify", Settings = {} },
+			{ Name = "EncryptStrings", Settings = { HoistVmStrings = true } },
 			{
 				Name = "AntiTamper",
 				Settings = {
@@ -87,14 +88,14 @@ return {
 				},
 			},
 			{ Name = "WrapInFunction", Settings = {} },
-			{ Name = "Cff", Settings = {} },
+			{ Name = "Cff", Settings = { ExcludeVm = true } },
 			{ Name = "NumbersToExpressions", Settings = {} },
 		},
 	},
 
 	-- Insane obfuscation. Everything Strong does, plus string splitting
 	-- applied to your original code before it goes through
-	-- EncryptStrings/Cff, so those steps compound on top of the
+	-- Vmify/EncryptStrings/Cff, so those steps compound on top of the
 	-- already-split string chunks. Highest performance loss of the stable
 	-- presets. (ProxifyLocals was tried here too but crashed Lua's own
 	-- compare op on real-world scripts - left out until that's fixed
@@ -118,6 +119,7 @@ return {
 					CustomLocalFunctionsCount = 3,
 				},
 			},
+			{ Name = "Vmify", Settings = {} },
 			{ Name = "EncryptStrings", Settings = {} },
 			{
 				Name = "AntiTamper",
@@ -154,6 +156,7 @@ return {
 		PrettyPrint = false,
 		Seed = 0,
 		Steps = {
+			{ Name = "Vmify", Settings = {} },
 			{ Name = "EncryptStrings", Settings = {} },
 			{
 				Name = "AntiTamper",
